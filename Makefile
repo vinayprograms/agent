@@ -264,7 +264,7 @@ checksums: ## Generate checksums for release
 .PHONY: validate-examples
 validate-examples: build ## Validate all example Agentfiles
 	@echo "Validating examples..."
-	@for f in examples/*/*.agent examples/*.agent 2>/dev/null; do \
+	@for f in examples/*/*.agent examples/*.agent; do \
 		if [ -f "$$f" ]; then \
 			echo "Validating: $$f"; \
 			$(BIN_DIR)/$(BINARY_NAME) validate "$$f" || exit 1; \
